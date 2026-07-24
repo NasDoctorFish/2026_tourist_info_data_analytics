@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검색은 몰리는데, 인프라는 그대로다</title>
+<style>
+  @page { size: 841mm 1189mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sky-top: #5AB4EE; --sky-mid: #2E7FD1; --sky-bottom: #0B3C6E;
+    --coral: #FF6B4A; --coral-deep: #E14A34; --violet: #7C5CE0;
+    --teal: #0F8E82; --gold: #F0A93A; --paper: #FFF8EF; --ink: #0B2A4A; --ink-soft: #375273;
+  }
+  html, body { width: 841mm; height: 1189mm; background: var(--sky-bottom); }
+  body {
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, sans-serif;
+    color: var(--ink);
+    overflow: hidden;
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+  .poster { width: 841mm; height: 1189mm; position: relative; display: flex; flex-direction: column; }
+
+  .hero {
+    position: relative;
+    height: 405mm;
+    background: linear-gradient(160deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bottom) 100%);
+    padding: 26mm 40mm 0 40mm;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .eyebrow-row { display: flex; justify-content: space-between; align-items: center; }
+  .eyebrow {
+    display: inline-block; background: rgba(11,42,74,0.28); color: #fff;
+    font-size: 12mm; font-weight: 600; letter-spacing: 0.5mm;
+    padding: 4mm 10mm; border-radius: 100mm;
+  }
+  .eyebrow-en { color: rgba(255,255,255,0.75); font-size: 10mm; letter-spacing: 1mm; text-transform: uppercase; font-weight: 600; }
+
+  .headline { margin-top: 20mm; color: #fff; }
+  .headline .line {
+    font-size: 46mm; font-weight: 800; line-height: 1.06; letter-spacing: -1mm;
+    text-wrap: balance;
+  }
+  .headline .accent { color: var(--coral); }
+  .subtitle {
+    margin-top: 12mm; max-width: 620mm; font-size: 15mm; font-weight: 500;
+    color: rgba(255,255,255,0.92); line-height: 1.5; text-wrap: balance;
+  }
+
+  .scope-row { display: flex; gap: 8mm; margin-top: 22mm; flex-wrap: wrap; max-width: 620mm; }
+  .scope-chip {
+    display: flex; align-items: baseline; gap: 4mm;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 4mm; padding: 7mm 11mm;
+  }
+  .scope-chip .n { font-size: 16mm; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+  .scope-chip .t { font-size: 9.5mm; color: rgba(255,255,255,0.82); font-weight: 500; }
+
+  .hero-icon { position: absolute; right: -20mm; bottom: -10mm; width: 260mm; height: 260mm; filter: drop-shadow(0 8mm 14mm rgba(0,0,0,0.25)); }
+
+  .stat-row { position: absolute; left: 40mm; bottom: 26mm; display: flex; gap: 14mm; }
+  .stat { color: #fff; }
+  .stat .num { font-size: 26mm; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stat .lab { font-size: 9.5mm; color: rgba(255,255,255,0.8); font-weight: 500; margin-top: 1mm; }
+  .stat .num.coral { color: var(--coral); }
+
+  .content {
+    flex: 1; background: var(--paper); position: relative; z-index: 2;
+    margin-top: -18mm; border-radius: 14mm 14mm 0 0;
+    padding: 18mm 40mm 0 40mm; display: flex; flex-direction: column; gap: 8mm;
+  }
+  .section-title { font-size: 17mm; font-weight: 800; color: var(--ink); }
+  .section-sub { font-size: 10.5mm; color: var(--ink-soft); margin-top: 1mm; font-weight: 500; }
+
+  .chart-gap { width: 100%; height: 295mm; }
+  text.gap-name { font-size: 18px; font-weight: 700; fill: var(--ink); }
+  text.gap-val { font-size: 16px; font-weight: 700; }
+  text.axis-tick { font-size: 14px; fill: var(--ink-soft); }
+  text.axis-caption { font-size: 18px; font-weight: 700; }
+  text.axis-caption-sm { font-size: 15px; fill: var(--ink-soft); font-weight: 600; }
+
+  .look-closer { display: grid; grid-template-columns: 1.05fr 1.35fr; gap: 12mm; margin-top: 4mm; }
+  .chart-card { background: #fff; border: 1.5px solid #EFE2CC; border-radius: 6mm; padding: 8mm; }
+  .chart-card h3 { font-size: 12mm; font-weight: 800; color: var(--ink); margin-bottom: 2mm; }
+  .chart-scatter { width: 100%; height: 180mm; }
+  .chart-season { width: 100%; height: 150mm; }
+  text.scatter-label { font-size: 18px; font-weight: 700; fill: var(--ink); }
+  text.scatter-cluster { font-size: 14px; font-weight: 700; fill: var(--ink-soft); }
+  text.scatter-cluster-sub { font-size: 13px; fill: var(--ink-soft); }
+  text.season-label { font-size: 19px; font-weight: 800; }
+
+  .strips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10mm; margin-top: 2mm; }
+  .strip { border-left: 3mm solid var(--c); padding-left: 6mm; }
+  .strip h4 { font-size: 12.5mm; font-weight: 800; color: var(--ink); }
+  .strip p { font-size: 9.5mm; color: var(--ink-soft); margin-top: 2mm; line-height: 1.4; font-weight: 500; }
+
+  .footer {
+    margin-top: auto; padding: 8mm 40mm 6mm 40mm; display: flex; justify-content: space-between;
+    align-items: flex-end; font-size: 9mm; color: rgba(255,255,255,0.85);
+  }
+  .footer .brand { font-weight: 800; font-size: 13mm; color: #fff; }
+  .skyline-wrap { position: relative; background: var(--sky-bottom); }
+  .skyline { width: 100%; height: 90mm; display: block; }
+  .footer-bar { background: var(--sky-bottom); padding: 8mm 40mm 12mm 40mm; display: flex; justify-content: space-between; color: rgba(255,255,255,0.82); font-size: 9mm; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="eyebrow">2026 관광데이터 분석 공모전</span>
+      <span class="eyebrow-en">Tourism Data Analysis</span>
+    </div>
+    <div class="headline">
+      <div class="line">검색은 몰리는데,</div>
+      <div class="line accent">인프라는 그대로다</div>
+    </div>
+    <p class="subtitle">최근 12개월 검색 관심도가 관광산업 공급을 최대 65%p 앞지르며, 다가오는 성수기의 혼잡을 예고한다</p>
+    <div class="scope-row">
+      <div class="scope-chip"><span class="n">17</span><span class="t">개 시도<br>전수 분석</span></div>
+      <div class="scope-chip"><span class="n">36</span><span class="t">개월<br>검색 트렌드</span></div>
+      <div class="scope-chip"><span class="n">2</span><span class="t">종 데이터<br>교차 분석</span></div>
+    </div>
+    
+<svg viewBox="0 0 420 420" class="hero-icon" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5AB4EE"/>
+      <stop offset="55%" stop-color="#7C5CE0"/>
+      <stop offset="100%" stop-color="#FF6B4A"/>
+    </linearGradient>
+  </defs>
+  <path d="M210 20c-82 0-148 66-148 148 0 111 148 232 148 232s148-121 148-232c0-82-66-148-148-148z" fill="url(#pinGrad)"/>
+  <circle cx="210" cy="168" r="70" fill="#FFF8EF"/>
+  <rect x="180" y="178" width="16" height="38" rx="3" fill="#0F8E82"/>
+  <rect x="203" y="160" width="16" height="56" rx="3" fill="#E14A34"/>
+  <rect x="226" y="144" width="16" height="72" rx="3" fill="#7C5CE0"/>
+</svg>
+
+    <div class="stat-row">
+      <div class="stat"><div class="num coral">제주</div><div class="lab">검색 관심도 전국 1위 (지수 72)</div></div>
+      <div class="stat"><div class="num coral">대전 +65</div><div class="lab">수요-공급 갭 최대</div></div>
+      <div class="stat"><div class="num">경북 -59</div><div class="lab">수요-공급 갭 최소</div></div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div>
+      <div class="section-title">지역별 검색 수요 대비 관광산업 공급 갭</div>
+      <div class="section-sub">검색관심도 백분위 - 산업규모 백분위 · 네이버 데이터랩 검색어트렌드(최근 12개월) × 2024년 기준 관광산업조사</div>
+    </div>
+    <svg viewBox="0 0 1220 1000" class="chart-gap" xmlns="http://www.w3.org/2000/svg">
+      <line x1="275.5" y1="30" x2="275.5" y2="910" stroke="#E7D9C4" stroke-width="1.5"/><text x="275.5" y="936" text-anchor="middle" class="axis-tick">-60</text><line x1="405.4" y1="30" x2="405.4" y2="910" stroke="#E7D9C4" stroke-width="1.5"/><text x="405.4" y="936" text-anchor="middle" class="axis-tick">-40</text><line x1="535.2" y1="30" x2="535.2" y2="910" stroke="#E7D9C4" stroke-width="1.5"/><text x="535.2" y="936" text-anchor="middle" class="axis-tick">-20</text><line x1="665.0" y1="30" x2="665.0" y2="910" stroke="#E7D9C4" stroke-width="1.5"/><text x="665.0" y="936" text-anchor="middle" class="axis-tick">0</text><line x1="794.8" y1="30" x2="794.8" y2="910" stroke="#E7D9C4" stroke-width="1.5"/><text x="794.8" y="936" text-anchor="middle" class="axis-tick">20</text><line x1="924.6" y1="30" x2="924.6" y2="910" stroke="#E7D9C4" stroke-width="1.5"/><text x="924.6" y="936" text-anchor="middle" class="axis-tick">40</text><line x1="1054.5" y1="30" x2="1054.5" y2="910" stroke="#E7D9C4" stroke-width="1.5"/><text x="1054.5" y="936" text-anchor="middle" class="axis-tick">60</text>
+      <line x1="665" y1="30" x2="665" y2="910" stroke="#0B2A4A" stroke-width="2.5"/>
+      <rect x="665.0" y="30.0" width="420.0" height="30.0" rx="5" fill="#FF6B4A"/><rect x="665.0" y="81.8" width="343.6" height="30.0" rx="5" fill="#FF6B4A"/><rect x="665.0" y="133.5" width="305.5" height="30.0" rx="5" fill="#FF6B4A"/><rect x="665.0" y="185.3" width="229.1" height="30.0" rx="5" fill="#FF6B4A"/><rect x="665.0" y="237.1" width="229.1" height="30.0" rx="5" fill="#FF6B4A"/><rect x="665.0" y="288.8" width="76.4" height="30.0" rx="5" fill="#FF6B4A"/><rect x="665.0" y="340.6" width="76.4" height="30.0" rx="5" fill="#FF6B4A"/><rect x="665.0" y="392.4" width="38.2" height="30.0" rx="5" fill="#FF6B4A"/><rect x="665.0" y="444.1" width="1.0" height="30.0" rx="5" fill="#B9C3CE"/><rect x="550.5" y="495.9" width="114.5" height="30.0" rx="5" fill="#0F8E82"/><rect x="550.5" y="547.6" width="114.5" height="30.0" rx="5" fill="#0F8E82"/><rect x="512.3" y="599.4" width="152.7" height="30.0" rx="5" fill="#0F8E82"/><rect x="512.3" y="651.2" width="152.7" height="30.0" rx="5" fill="#0F8E82"/><rect x="474.1" y="702.9" width="190.9" height="30.0" rx="5" fill="#0F8E82"/><rect x="397.7" y="754.7" width="267.3" height="30.0" rx="5" fill="#0F8E82"/><rect x="321.4" y="806.5" width="343.6" height="30.0" rx="5" fill="#0F8E82"/><rect x="283.2" y="858.2" width="381.8" height="30.0" rx="5" fill="#0F8E82"/><text x="140" y="51.01176470588236" text-anchor="end" class="gap-name">대전</text><text x="140" y="102.7764705882353" text-anchor="end" class="gap-name">울산</text><text x="140" y="154.54117647058823" text-anchor="end" class="gap-name">제주</text><text x="140" y="206.30588235294118" text-anchor="end" class="gap-name">대구</text><text x="140" y="258.0705882352941" text-anchor="end" class="gap-name">광주</text><text x="140" y="309.83529411764704" text-anchor="end" class="gap-name">인천</text><text x="140" y="361.6" text-anchor="end" class="gap-name">강원</text><text x="140" y="413.36470588235295" text-anchor="end" class="gap-name">부산</text><text x="140" y="465.1294117647059" text-anchor="end" class="gap-name">세종</text><text x="140" y="516.8941176470588" text-anchor="end" class="gap-name">충북</text><text x="140" y="568.6588235294117" text-anchor="end" class="gap-name">전남</text><text x="140" y="620.4235294117647" text-anchor="end" class="gap-name">전북</text><text x="140" y="672.1882352941177" text-anchor="end" class="gap-name">서울</text><text x="140" y="723.9529411764706" text-anchor="end" class="gap-name">충남</text><text x="140" y="775.7176470588236" text-anchor="end" class="gap-name">경남</text><text x="140" y="827.4823529411765" text-anchor="end" class="gap-name">경기</text><text x="140" y="879.2470588235294" text-anchor="end" class="gap-name">경북</text><text x="1095.0" y="51.01176470588236" text-anchor="start" class="gap-val" fill="#375273">+65</text><text x="1018.6" y="102.7764705882353" text-anchor="start" class="gap-val" fill="#375273">+53</text><text x="980.5" y="154.54117647058823" text-anchor="start" class="gap-val" fill="#375273">+47</text><text x="904.1" y="206.30588235294118" text-anchor="start" class="gap-val" fill="#375273">+35</text><text x="904.1" y="258.0705882352941" text-anchor="start" class="gap-val" fill="#375273">+35</text><text x="751.4" y="309.83529411764704" text-anchor="start" class="gap-val" fill="#375273">+12</text><text x="751.4" y="361.6" text-anchor="start" class="gap-val" fill="#375273">+12</text><text x="713.2" y="413.36470588235295" text-anchor="start" class="gap-val" fill="#375273">+6</text><text x="675.0" y="465.1294117647059" text-anchor="start" class="gap-val" fill="#375273">+0</text><text x="540.5" y="516.8941176470588" text-anchor="end" class="gap-val" fill="#375273">-18</text><text x="540.5" y="568.6588235294117" text-anchor="end" class="gap-val" fill="#375273">-18</text><text x="502.3" y="620.4235294117647" text-anchor="end" class="gap-val" fill="#375273">-24</text><text x="502.3" y="672.1882352941177" text-anchor="end" class="gap-val" fill="#375273">-24</text><text x="464.1" y="723.9529411764706" text-anchor="end" class="gap-val" fill="#375273">-29</text><text x="387.7" y="775.7176470588236" text-anchor="end" class="gap-val" fill="#375273">-41</text><text x="311.4" y="827.4823529411765" text-anchor="end" class="gap-val" fill="#375273">-53</text><text x="273.2" y="879.2470588235294" text-anchor="end" class="gap-val" fill="#375273">-59</text>
+      <text x="245" y="968" class="axis-caption" text-anchor="start" fill="#0F8E82">← 공급 여유 (공급 우위)</text>
+      <text x="1170" y="968" class="axis-caption" text-anchor="end" fill="#E14A34">수요 과잉 (혼잡 위험) →</text>
+    </svg>
+
+    <div class="look-closer">
+      <div class="chart-card">
+        <h3>상위 목적지 계절 추이 (3년)</h3>
+        <svg viewBox="0 0 1220 620" class="chart-season" xmlns="http://www.w3.org/2000/svg">
+      <line x1="68" y1="546.0" x2="1075" y2="546.0" stroke="#EFE2CC" stroke-width="1.5"/><text x="56" y="551.0" text-anchor="end" class="axis-tick">0</text><line x1="68" y1="482.5" x2="1075" y2="482.5" stroke="#EFE2CC" stroke-width="1.5"/><text x="56" y="487.5" text-anchor="end" class="axis-tick">20</text><line x1="68" y1="419.1" x2="1075" y2="419.1" stroke="#EFE2CC" stroke-width="1.5"/><text x="56" y="424.1" text-anchor="end" class="axis-tick">40</text><line x1="68" y1="355.6" x2="1075" y2="355.6" stroke="#EFE2CC" stroke-width="1.5"/><text x="56" y="360.6" text-anchor="end" class="axis-tick">60</text><line x1="68" y1="292.1" x2="1075" y2="292.1" stroke="#EFE2CC" stroke-width="1.5"/><text x="56" y="297.1" text-anchor="end" class="axis-tick">80</text><line x1="68" y1="228.6" x2="1075" y2="228.6" stroke="#EFE2CC" stroke-width="1.5"/><text x="56" y="233.6" text-anchor="end" class="axis-tick">100</text><line x1="68" y1="165.2" x2="1075" y2="165.2" stroke="#EFE2CC" stroke-width="1.5"/><text x="56" y="170.2" text-anchor="end" class="axis-tick">120</text><line x1="68" y1="101.7" x2="1075" y2="101.7" stroke="#EFE2CC" stroke-width="1.5"/><text x="56" y="106.7" text-anchor="end" class="axis-tick">140</text><line x1="68" y1="38.2" x2="1075" y2="38.2" stroke="#EFE2CC" stroke-width="1.5"/><text x="56" y="43.2" text-anchor="end" class="axis-tick">160</text>
+      <line x1="68" y1="546" x2="1075" y2="546" stroke="#0B2A4A" stroke-width="2"/>
+      <polyline points="68.0,118.5 96.8,158.9 125.5,243.7 154.3,240.6 183.1,242.2 211.9,166.7 240.6,71.9 269.4,140.7 298.2,149.8 326.9,182.1 355.7,190.0 384.5,196.6 413.3,179.4 442.0,217.7 470.8,241.5 499.6,263.4 528.3,283.5 557.1,248.3 585.9,235.4 614.7,256.4 643.4,250.6 672.2,256.3 701.0,274.3 729.7,253.7 758.5,233.8 787.3,267.1 816.1,315.9 844.8,342.4 873.6,342.8 902.4,307.5 931.1,282.9 959.9,332.5 988.7,320.2 1017.5,351.1 1046.2,367.7 1075.0,341.3" fill="none" stroke="#FF6B4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="68.0,228.6 96.8,292.8 125.5,360.1 154.3,370.5 183.1,361.5 211.9,314.4 240.6,298.1 269.4,281.3 298.2,362.2 326.9,348.7 355.7,329.8 384.5,327.7 413.3,271.5 442.0,329.7 470.8,381.1 499.6,392.6 528.3,386.7 557.1,357.8 585.9,327.5 614.7,346.4 643.4,404.7 672.2,378.7 701.0,381.5 729.7,392.1 758.5,346.2 787.3,379.4 816.1,415.7 844.8,423.4 873.6,433.7 902.4,404.6 931.1,400.8 959.9,421.5 988.7,442.9 1017.5,422.8 1046.2,433.7 1075.0,438.3" fill="none" stroke="#7C5CE0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="68.0,311.6 96.8,372.9 125.5,420.0 154.3,444.6 183.1,439.7 211.9,419.7 240.6,416.0 269.4,417.6 298.2,454.9 326.9,445.1 355.7,418.5 384.5,391.8 413.3,317.1 442.0,384.5 470.8,430.3 499.6,445.4 528.3,451.0 557.1,426.8 585.9,407.4 614.7,427.5 643.4,464.8 672.2,448.6 701.0,434.7 729.7,421.9 758.5,376.3 787.3,418.1 816.1,465.7 844.8,479.8 873.6,483.1 902.4,458.5 931.1,459.6 959.9,474.8 988.7,489.0 1017.5,467.6 1046.2,471.9 1075.0,460.1" fill="none" stroke="#0F8E82" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="68.0,481.4 96.8,481.3 125.5,492.7 154.3,490.2 183.1,495.0 211.9,487.5 240.6,477.4 269.4,479.8 298.2,490.6 326.9,482.4 355.7,469.8 384.5,474.8 413.3,462.1 442.0,473.2 470.8,483.9 499.6,484.4 528.3,494.3 557.1,491.3 585.9,476.6 614.7,467.0 643.4,487.7 672.2,479.5 701.0,481.6 729.7,486.2 758.5,477.8 787.3,481.9 816.1,497.0 844.8,498.0 873.6,501.5 902.4,493.5 931.1,489.8 959.9,495.8 988.7,505.1 1017.5,495.4 1046.2,500.3 1075.0,506.5" fill="none" stroke="#F0A93A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="68.0,423.2 96.8,451.6 125.5,460.9 154.3,469.2 183.1,474.3 211.9,462.4 240.6,453.3 269.4,451.0 298.2,482.4 326.9,474.9 355.7,465.6 384.5,468.4 413.3,437.4 442.0,464.2 470.8,471.2 499.6,479.2 528.3,484.1 557.1,478.4 585.9,467.1 614.7,470.3 643.4,494.1 672.2,483.3 701.0,486.3 729.7,489.3 758.5,474.7 787.3,483.6 816.1,491.1 844.8,493.2 873.6,500.4 902.4,493.4 931.1,490.9 959.9,498.2 988.7,511.5 1017.5,504.5 1046.2,507.9 1075.0,511.3" fill="none" stroke="#0B3C6E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1087" y="347.3" class="season-label" fill="#FF6B4A">제주</text><text x="1087" y="444.3" class="season-label" fill="#7C5CE0">부산</text><text x="1087" y="470.3" class="season-label" fill="#0F8E82">강원</text><text x="1087" y="512.5" class="season-label" fill="#F0A93A">대전</text><text x="1087" y="538.5" class="season-label" fill="#0B3C6E">서울</text>
+      <text x="240.6" y="572" text-anchor="middle" class="axis-tick">2024</text><text x="585.9" y="572" text-anchor="middle" class="axis-tick">2025</text><text x="931.1" y="572" text-anchor="middle" class="axis-tick">2026</text>
+    </svg>
+      </div>
+      <div class="chart-card">
+        <h3>검색 관심도 × 산업 공급 규모</h3>
+        <svg viewBox="0 0 900 760" class="chart-scatter" xmlns="http://www.w3.org/2000/svg">
+      <line x1="96" y1="690.0" x2="860" y2="690.0" stroke="#EFE2CC" stroke-width="1.5"/><text x="82" y="695.0" text-anchor="end" class="axis-tick">0</text><line x1="96" y1="529.6" x2="860" y2="529.6" stroke="#EFE2CC" stroke-width="1.5"/><text x="82" y="534.6" text-anchor="end" class="axis-tick">20</text><line x1="96" y1="369.1" x2="860" y2="369.1" stroke="#EFE2CC" stroke-width="1.5"/><text x="82" y="374.1" text-anchor="end" class="axis-tick">40</text><line x1="96" y1="208.7" x2="860" y2="208.7" stroke="#EFE2CC" stroke-width="1.5"/><text x="82" y="213.7" text-anchor="end" class="axis-tick">60</text><line x1="96" y1="48.3" x2="860" y2="48.3" stroke="#EFE2CC" stroke-width="1.5"/><text x="82" y="53.3" text-anchor="end" class="axis-tick">80</text>
+      <line x1="96" y1="690" x2="860" y2="690" stroke="#0B2A4A" stroke-width="2"/>
+      <circle cx="363.1" cy="561.6" r="17.2" fill="#ff6b4a" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="303.5" cy="637.9" r="16.1" fill="#f27b62" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="527.4" cy="111.4" r="26.1" fill="#ec836e" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="446.9" cy="582.7" r="20.0" fill="#df9386" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="377.2" cy="641.3" r="16.9" fill="#df9386" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="460.8" cy="643.6" r="22.2" fill="#c6b3b6" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="551.8" cy="469.3" r="27.7" fill="#c6b3b6" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="572.9" cy="355.3" r="25.1" fill="#bfbbc2" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="121.9" cy="682.8" r="13.4" fill="#b9c3ce" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="421.3" cy="680.6" r="18.0" fill="#8bb5b9" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="534.6" cy="657.0" r="20.9" fill="#8bb5b9" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="530.9" cy="673.7" r="20.5" fill="#7bb0b2" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="837.7" cy="565.4" r="44.0" fill="#7bb0b2" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="473.0" cy="676.7" r="20.0" fill="#6cabab" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="546.5" cy="674.4" r="22.2" fill="#4da19e" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="710.1" cy="670.6" r="32.1" fill="#2e9890" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/><circle cx="565.0" cy="674.8" r="22.1" fill="#1e9389" fill-opacity="0.92" stroke="#FFF8EF" stroke-width="2.5"/>
+      <text x="363.1" y="534.4" text-anchor="middle" class="scatter-label">대전</text><text x="303.5" y="611.8" text-anchor="middle" class="scatter-label">울산</text><text x="527.4" y="75.3" text-anchor="middle" class="scatter-label">제주</text><text x="446.9" y="552.8" text-anchor="middle" class="scatter-label">대구</text><text x="377.2" y="614.4" text-anchor="middle" class="scatter-label">광주</text><text x="460.8" y="611.4" text-anchor="middle" class="scatter-label">인천</text><text x="551.8" y="431.7" text-anchor="middle" class="scatter-label">강원</text><text x="572.9" y="320.1" text-anchor="middle" class="scatter-label">부산</text><text x="837.7" y="511.4" text-anchor="middle" class="scatter-label">서울</text><text x="710.1" y="628.5" text-anchor="middle" class="scatter-label">경기</text><line x1="530.9" y1="651.0" x2="620.9" y2="513.5" stroke="#375273" stroke-width="1.2"/><text x="620.9" y="497.5" text-anchor="middle" class="scatter-cluster">세종·충북·충남·전북·전남·경남·경북</text><text x="620.9" y="522.5" text-anchor="middle" class="scatter-cluster-sub">(검색·공급 모두 하위권 군집)</text>
+      <text x="478.0" y="744" text-anchor="middle" class="axis-caption-sm">관광산업 공급 규모 (가중 사업체수, 로그축) →</text>
+    </svg>
+      </div>
+    </div>
+
+    <div class="strips">
+      <div class="strip" style="--c: var(--coral)">
+        <h4>혼잡 위험 — 공급 확충 우선</h4>
+        <p>대전·울산·제주·대구·광주. 성수기 전 숙박·이용시설 확충이 시급하다.</p>
+      </div>
+      <div class="strip" style="--c: var(--teal)">
+        <h4>저활용 — 목적지 브랜딩 투자</h4>
+        <p>경북·경기·경남·충남. 공급은 충분하나 검색 수요를 못 끌어내고 있다.</p>
+      </div>
+      <div class="strip" style="--c: var(--ink-soft)">
+        <h4>저저 군집 — 광역 연계 개발</h4>
+        <p>세종·충북 등 7개 지역. 개별보다 광역 관광벨트 전략이 유효하다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="skyline-wrap">
+    <svg viewBox="0 0 1600 220" preserveAspectRatio="none" class="skyline" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="122" width="62" height="98" fill="#0A2E52"/><rect x="66" y="142" width="45" height="78" fill="#0A2E52"/><rect x="115" y="67" width="48" height="153" fill="#0A2E52"/><rect x="167" y="106" width="74" height="114" fill="#0A2E52"/><rect x="175" y="120" width="8" height="12" fill="#173F66"/><rect x="221" y="120" width="8" height="12" fill="#173F66"/><rect x="175" y="142" width="8" height="12" fill="#173F66"/><rect x="221" y="142" width="8" height="12" fill="#173F66"/><rect x="175" y="164" width="8" height="12" fill="#173F66"/><rect x="221" y="164" width="8" height="12" fill="#173F66"/><rect x="175" y="186" width="8" height="12" fill="#173F66"/><rect x="221" y="186" width="8" height="12" fill="#173F66"/><rect x="175" y="208" width="8" height="12" fill="#173F66"/><rect x="221" y="208" width="8" height="12" fill="#173F66"/><rect x="245" y="53" width="69" height="167" fill="#0A2E52"/><rect x="253" y="67" width="8" height="12" fill="#173F66"/><rect x="294" y="67" width="8" height="12" fill="#173F66"/><rect x="253" y="89" width="8" height="12" fill="#173F66"/><rect x="294" y="89" width="8" height="12" fill="#173F66"/><rect x="253" y="111" width="8" height="12" fill="#173F66"/><rect x="294" y="111" width="8" height="12" fill="#173F66"/><rect x="253" y="133" width="8" height="12" fill="#173F66"/><rect x="294" y="133" width="8" height="12" fill="#173F66"/><rect x="253" y="155" width="8" height="12" fill="#173F66"/><rect x="294" y="155" width="8" height="12" fill="#173F66"/><rect x="253" y="177" width="8" height="12" fill="#173F66"/><rect x="294" y="177" width="8" height="12" fill="#173F66"/><rect x="253" y="199" width="8" height="12" fill="#173F66"/><rect x="294" y="199" width="8" height="12" fill="#173F66"/><rect x="318" y="52" width="47" height="168" fill="#0A2E52"/><rect x="326" y="66" width="8" height="12" fill="#173F66"/><rect x="345" y="66" width="8" height="12" fill="#173F66"/><rect x="326" y="88" width="8" height="12" fill="#173F66"/><rect x="345" y="88" width="8" height="12" fill="#173F66"/><rect x="326" y="110" width="8" height="12" fill="#173F66"/><rect x="345" y="110" width="8" height="12" fill="#173F66"/><rect x="326" y="132" width="8" height="12" fill="#173F66"/><rect x="345" y="132" width="8" height="12" fill="#173F66"/><rect x="326" y="154" width="8" height="12" fill="#173F66"/><rect x="345" y="154" width="8" height="12" fill="#173F66"/><rect x="326" y="176" width="8" height="12" fill="#173F66"/><rect x="345" y="176" width="8" height="12" fill="#173F66"/><rect x="326" y="198" width="8" height="12" fill="#173F66"/><rect x="345" y="198" width="8" height="12" fill="#173F66"/><rect x="369" y="129" width="78" height="91" fill="#0A2E52"/><rect x="451" y="145" width="82" height="75" fill="#0A2E52"/><rect x="537" y="148" width="67" height="72" fill="#0A2E52"/><rect x="608" y="126" width="44" height="94" fill="#0A2E52"/><rect x="656" y="130" width="51" height="90" fill="#0A2E52"/><rect x="711" y="114" width="77" height="106" fill="#0A2E52"/><rect x="719" y="128" width="8" height="12" fill="#173F66"/><rect x="768" y="128" width="8" height="12" fill="#173F66"/><rect x="719" y="150" width="8" height="12" fill="#173F66"/><rect x="768" y="150" width="8" height="12" fill="#173F66"/><rect x="719" y="172" width="8" height="12" fill="#173F66"/><rect x="768" y="172" width="8" height="12" fill="#173F66"/><rect x="719" y="194" width="8" height="12" fill="#173F66"/><rect x="768" y="194" width="8" height="12" fill="#173F66"/><rect x="792" y="112" width="78" height="108" fill="#0A2E52"/><rect x="874" y="144" width="77" height="76" fill="#0A2E52"/><rect x="955" y="108" width="81" height="112" fill="#0A2E52"/><rect x="1040" y="51" width="76" height="169" fill="#0A2E52"/><rect x="1120" y="44" width="71" height="176" fill="#0A2E52"/><rect x="1195" y="114" width="57" height="106" fill="#0A2E52"/><rect x="1256" y="140" width="57" height="80" fill="#0A2E52"/><rect x="1317" y="34" width="75" height="186" fill="#0A2E52"/><rect x="1396" y="46" width="88" height="174" fill="#0A2E52"/><rect x="1488" y="130" width="46" height="90" fill="#0A2E52"/><rect x="1538" y="73" width="52" height="147" fill="#0A2E52"/><rect x="1546" y="87" width="8" height="12" fill="#173F66"/><rect x="1570" y="87" width="8" height="12" fill="#173F66"/><rect x="1546" y="109" width="8" height="12" fill="#173F66"/><rect x="1570" y="109" width="8" height="12" fill="#173F66"/><rect x="1546" y="131" width="8" height="12" fill="#173F66"/><rect x="1570" y="131" width="8" height="12" fill="#173F66"/><rect x="1546" y="153" width="8" height="12" fill="#173F66"/><rect x="1570" y="153" width="8" height="12" fill="#173F66"/><rect x="1546" y="175" width="8" height="12" fill="#173F66"/><rect x="1570" y="175" width="8" height="12" fill="#173F66"/><rect x="1546" y="197" width="8" height="12" fill="#173F66"/><rect x="1570" y="197" width="8" height="12" fill="#173F66"/><rect x="1594" y="53" width="73" height="167" fill="#0A2E52"/><rect x="1602" y="67" width="8" height="12" fill="#173F66"/><rect x="1647" y="67" width="8" height="12" fill="#173F66"/><rect x="1602" y="89" width="8" height="12" fill="#173F66"/><rect x="1647" y="89" width="8" height="12" fill="#173F66"/><rect x="1602" y="111" width="8" height="12" fill="#173F66"/><rect x="1647" y="111" width="8" height="12" fill="#173F66"/><rect x="1602" y="133" width="8" height="12" fill="#173F66"/><rect x="1647" y="133" width="8" height="12" fill="#173F66"/><rect x="1602" y="155" width="8" height="12" fill="#173F66"/><rect x="1647" y="155" width="8" height="12" fill="#173F66"/><rect x="1602" y="177" width="8" height="12" fill="#173F66"/><rect x="1647" y="177" width="8" height="12" fill="#173F66"/><rect x="1602" y="199" width="8" height="12" fill="#173F66"/><rect x="1647" y="199" width="8" height="12" fill="#173F66"/>
+      <rect x="442.00000000000006" y="30" width="12" height="190" fill="#0A2E52"/>
+      <circle cx="448.00000000000006" cy="20" r="16" fill="#0A2E52"/>
+      <rect x="426.00000000000006" y="70" width="44" height="10" fill="#0A2E52"/>
+      <polygon points="922.0,150 922.0,125 992.0,90 1062.0,125 1062.0,150" fill="#0A2E52"/>
+      <rect x="937.0" y="150" width="110" height="70" fill="#0A2E52"/>
+    </svg>
+  </div>
+  <div class="footer-bar">
+    <span class="brand">Tourgo × Naver DataLab</span>
+    <span>자료: 한국문화관광연구원 관광지식정보시스템(Tourgo) 관광산업조사 · 네이버 데이터랩 검색어트렌드 (2023.07~2026.06)</span>
+  </div>
+
+</div>
+</body>
+</html>

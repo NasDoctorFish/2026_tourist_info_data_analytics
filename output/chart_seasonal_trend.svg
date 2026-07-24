@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="468pt" viewBox="0 0 792 468" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-07-22T12:47:39.966742</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 468 
+L 792 468 
+L 792 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 46.803125 427.34 
+L 781.2 427.34 
+L 781.2 35.96 
+L 46.803125 35.96 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m8b94e8a53f" d="M 0 0 
+L 0 3.5 
+" style="stroke: #898781; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="113.513879" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="113.513879" y="441.919688" transform="rotate(-0 113.513879 441.919688)">2023-09</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="184.101146" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="184.101146" y="441.919688" transform="rotate(-0 184.101146 441.919688)">2024-01</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="254.10983" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="254.10983" y="441.919688" transform="rotate(-0 254.10983 441.919688)">2024-05</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="325.275681" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="325.275681" y="441.919688" transform="rotate(-0 325.275681 441.919688)">2024-09</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="395.862949" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="395.862949" y="441.919688" transform="rotate(-0 395.862949 441.919688)">2025-01</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="465.293048" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="465.293048" y="441.919688" transform="rotate(-0 465.293048 441.919688)">2025-05</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="536.4589" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="536.4589" y="441.919688" transform="rotate(-0 536.4589 441.919688)">2025-09</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="607.046168" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="607.046168" y="441.919688" transform="rotate(-0 607.046168 441.919688)">2026-01</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="676.476267" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="676.476267" y="441.919688" transform="rotate(-0 676.476267 441.919688)">2026-05</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m8b94e8a53f" x="747.642119" y="427.34" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="747.642119" y="441.919688" transform="rotate(-0 747.642119 441.919688)">2026-09</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11">
+      <path d="M 46.803125 386.064025 
+L 781.2 386.064025 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <defs>
+       <path id="mf0372b1d1e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #898781; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mf0372b1d1e" x="46.803125" y="386.064025" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: end" x="39.803125" y="389.853869" transform="rotate(-0 39.803125 389.853869)">20</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_13">
+      <path d="M 46.803125 334.695775 
+L 781.2 334.695775 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mf0372b1d1e" x="46.803125" y="334.695775" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: end" x="39.803125" y="338.485619" transform="rotate(-0 39.803125 338.485619)">40</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <path d="M 46.803125 283.327525 
+L 781.2 283.327525 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mf0372b1d1e" x="46.803125" y="283.327525" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: end" x="39.803125" y="287.117368" transform="rotate(-0 39.803125 287.117368)">60</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_17">
+      <path d="M 46.803125 231.959274 
+L 781.2 231.959274 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mf0372b1d1e" x="46.803125" y="231.959274" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: end" x="39.803125" y="235.749118" transform="rotate(-0 39.803125 235.749118)">80</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19">
+      <path d="M 46.803125 180.591024 
+L 781.2 180.591024 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#mf0372b1d1e" x="46.803125" y="180.591024" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: end" x="39.803125" y="184.380868" transform="rotate(-0 39.803125 184.380868)">100</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_21">
+      <path d="M 46.803125 129.222774 
+L 781.2 129.222774 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#mf0372b1d1e" x="46.803125" y="129.222774" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: end" x="39.803125" y="133.012618" transform="rotate(-0 39.803125 133.012618)">120</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_23">
+      <path d="M 46.803125 77.854524 
+L 781.2 77.854524 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#mf0372b1d1e" x="46.803125" y="77.854524" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="fill: #898781; font: 10px 'Apple SD Gothic Neo'; text-anchor: end" x="39.803125" y="81.644367" transform="rotate(-0 39.803125 81.644367)">140</text>
+     </g>
+    </g>
+    <g id="text_18">
+     <text style="fill: #52514e; font: 10px 'Apple SD Gothic Neo'; text-anchor: middle" x="18.573438" y="231.65" transform="rotate(-90 18.573438 231.65)">검색 관심도 지수</text>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <path d="M 694.412376 405.459836 
+L 694.412376 403.071058 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #eda100; stroke-opacity: 0.5; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 46.803125 427.34 
+L 781.2 427.34 
+" style="fill: none; stroke: #c3c2b7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_26">
+    <path d="M 77.641661 91.469191 
+L 95.57777 124.164829 
+L 113.513879 192.784562 
+L 130.871404 190.240711 
+L 148.807513 191.533144 
+L 166.165037 130.444941 
+L 184.101146 53.75 
+L 202.037255 109.417157 
+L 218.816196 116.743531 
+L 236.752305 142.897464 
+L 254.10983 149.275031 
+L 272.045939 154.662774 
+L 289.403464 140.73058 
+L 307.339573 171.700377 
+L 325.275681 190.999749 
+L 342.633206 208.691301 
+L 360.569315 224.949338 
+L 377.92684 196.474665 
+L 395.862949 186.032598 
+L 413.799058 203.0138 
+L 429.999415 198.390237 
+L 447.935524 202.934301 
+L 465.293048 217.499878 
+L 483.229157 200.846916 
+L 500.586682 184.788854 
+L 518.522791 211.727493 
+L 536.4589 251.172487 
+L 553.816425 272.651596 
+L 571.752534 272.969554 
+L 589.110059 244.379507 
+L 607.046168 224.485198 
+L 624.982277 264.673844 
+L 641.182633 254.690777 
+L 659.118742 279.713844 
+L 676.476267 293.163903 
+L 694.412376 271.802776 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #2a78d6; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_27">
+    <path d="M 77.641661 180.591024 
+L 95.57777 232.511663 
+L 113.513879 286.958155 
+L 130.871404 295.402608 
+L 148.807513 288.119823 
+L 166.165037 250.026233 
+L 184.101146 236.778746 
+L 202.037255 223.22097 
+L 218.816196 288.717313 
+L 236.752305 277.721322 
+L 254.10983 262.427479 
+L 272.045939 260.763224 
+L 289.403464 215.304789 
+L 307.339573 262.33517 
+L 325.275681 303.988092 
+L 342.633206 313.309528 
+L 360.569315 308.516742 
+L 377.92684 285.152844 
+L 395.862949 260.583718 
+L 413.799058 275.913468 
+L 429.999415 323.046406 
+L 447.935524 302.031475 
+L 465.293048 304.293245 
+L 483.229157 312.878729 
+L 500.586682 275.692918 
+L 518.522791 302.577674 
+L 536.4589 331.998582 
+L 553.816425 338.229987 
+L 571.752534 346.579537 
+L 589.110059 322.974619 
+L 607.046168 319.889673 
+L 624.982277 336.658042 
+L 641.182633 354.013627 
+L 659.118742 337.71967 
+L 676.476267 346.528271 
+L 694.412376 350.256836 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #eb6834; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 77.641661 247.713178 
+L 95.57777 297.336124 
+L 113.513879 335.493814 
+L 130.871404 355.39326 
+L 148.807513 351.380037 
+L 166.165037 335.180967 
+L 184.101146 332.244779 
+L 202.037255 333.516694 
+L 218.816196 363.712044 
+L 236.752305 355.744582 
+L 254.10983 334.280883 
+L 272.045939 312.645374 
+L 289.403464 252.164918 
+L 307.339573 306.701171 
+L 325.275681 343.776703 
+L 342.633206 356.047165 
+L 360.569315 360.519413 
+L 377.92684 340.968728 
+L 395.862949 325.231244 
+L 413.799058 341.525193 
+L 429.999415 371.676945 
+L 447.935524 358.611522 
+L 465.293048 347.338603 
+L 483.229157 336.973452 
+L 500.586682 300.051782 
+L 518.522791 333.955211 
+L 536.4589 372.443695 
+L 553.816425 383.885862 
+L 571.752534 386.547678 
+L 589.110059 366.579003 
+L 607.046168 367.468824 
+L 624.982277 379.808533 
+L 641.182633 391.286615 
+L 659.118742 373.954106 
+L 676.476267 377.495478 
+L 694.412376 367.907341 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #1baf7a; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_29">
+    <path d="M 77.641661 385.157789 
+L 95.57777 385.068037 
+L 113.513879 394.292048 
+L 130.871404 392.304664 
+L 148.807513 396.158899 
+L 166.165037 390.09931 
+L 184.101146 381.919007 
+L 202.037255 383.844837 
+L 218.816196 392.627777 
+L 236.752305 385.927103 
+L 254.10983 375.754285 
+L 272.045939 379.798283 
+L 289.403464 369.492116 
+L 307.339573 378.549431 
+L 325.275681 387.17338 
+L 342.633206 387.611886 
+L 360.569315 395.607566 
+L 377.92684 393.158599 
+L 395.862949 381.242009 
+L 413.799058 373.497647 
+L 429.999415 390.214713 
+L 447.935524 383.647388 
+L 465.293048 385.329606 
+L 483.229157 389.001773 
+L 500.586682 382.267761 
+L 518.522791 385.52962 
+L 536.4589 397.759061 
+L 553.816425 398.602735 
+L 571.752534 401.408142 
+L 589.110059 394.974166 
+L 607.046168 391.958475 
+L 624.982277 396.774342 
+L 641.182633 404.362289 
+L 659.118742 396.494828 
+L 676.476267 400.418303 
+L 694.412376 405.459836 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #eda100; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_30">
+    <path d="M 77.641661 338.006895 
+L 95.57777 361.070752 
+L 113.513879 368.548428 
+L 130.871404 375.27474 
+L 148.807513 379.367454 
+L 166.165037 369.774203 
+L 184.101146 362.391404 
+L 202.037255 360.56557 
+L 218.816196 385.986074 
+L 236.752305 379.872636 
+L 254.10983 372.389848 
+L 272.045939 374.608006 
+L 289.403464 349.528563 
+L 307.339573 371.240997 
+L 325.275681 376.918499 
+L 342.633206 383.352475 
+L 360.569315 387.301589 
+L 377.92684 382.749848 
+L 395.862949 373.556627 
+L 413.799058 376.203042 
+L 429.999415 395.412661 
+L 447.935524 386.675898 
+L 465.293048 389.091516 
+L 483.229157 391.522544 
+L 500.586682 379.700834 
+L 518.522791 386.914375 
+L 536.4589 392.966274 
+L 553.816425 394.661324 
+L 571.752534 400.541396 
+L 589.110059 394.874168 
+L 607.046168 392.858581 
+L 624.982277 398.769422 
+L 641.182633 409.55 
+L 659.118742 403.813528 
+L 676.476267 406.557388 
+L 694.412376 409.326882 
+" clip-path="url(#pd2467a69dc)" style="fill: none; stroke: #e87ba4; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_19">
+    <text style="fill: #e87ba4; font: 700 10px 'Apple SD Gothic Neo'; text-anchor: start" x="694.412376" y="412.63782" transform="rotate(-0 694.412376 412.63782)">  서울</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #eda100; font: 700 10px 'Apple SD Gothic Neo'; text-anchor: start" x="694.412376" y="406.381995" transform="rotate(-0 694.412376 406.381995)">  대전</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #1baf7a; font: 700 10px 'Apple SD Gothic Neo'; text-anchor: start" x="694.412376" y="371.208122" transform="rotate(-0 694.412376 371.208122)">  강원</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #eb6834; font: 700 10px 'Apple SD Gothic Neo'; text-anchor: start" x="694.412376" y="353.572461" transform="rotate(-0 694.412376 353.572461)">  부산</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #2a78d6; font: 700 10px 'Apple SD Gothic Neo'; text-anchor: start" x="694.412376" y="275.113713" transform="rotate(-0 694.412376 275.113713)">  제주</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #0b0b0b; font: 700 14px 'Apple SD Gothic Neo'; text-anchor: start" x="46.803125" y="21.96" transform="rotate(-0 46.803125 21.96)">상위 목적지 검색어 관심도 계절 추이 (최근 3년, 월별)</text>
+   </g>
+  </g>
+  <g id="text_25">
+   <text style="fill: #898781; font: 8px 'Apple SD Gothic Neo'; text-anchor: start" x="15.84" y="463.32" transform="rotate(-0 15.84 463.32)">자료: 네이버 데이터랩 검색어트렌드("{지역}여행", 월간, 3개 회차 API 호출 결과를 서울 앵커로 재정규화)</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd2467a69dc">
+   <rect x="46.803125" y="35.96" width="734.396875" height="391.38"/>
+  </clipPath>
+ </defs>
+</svg>
